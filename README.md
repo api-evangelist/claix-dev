@@ -64,7 +64,7 @@
 > Full detail: **[Where this data comes from](https://apievangelist.com/about/where-our-data-comes-from)**
 <!-- API-EVANGELIST-PROVENANCE:END -->
 
-Claix is a Madrid-based B2B document intelligence API that converts PDFs, Excel/CSV, Word and text documents and images into strictly typed JSON against customer-defined schemas, keeps extracted documents as queryable context for AI agents (single-document and knowledge-space Q&A with deterministic nulls), and exposes one 20-operation contract three ways: REST (OpenAPI 3.0.3), a hosted MCP server at /mcp, and a native A2A agent at /a2a with a published, conformant agent card. Pay-as-you-go in euros after 100 free calls, with a free BYOK mode; official Python SDK and n8n node.
+Claix is a Madrid-based B2B company whose home product, Claix Retrieve, is a controlled data retrieval layer for AI agents: it connects read-only to a customer's relational database, lets each agent query only the tables and columns its routes allow, and returns typed answers (POST /retrieve/{agent_name}) with every query traced. Claix Guard checks a proposed INSERT, UPDATE or DELETE against active permissions and returns allow, deny or needs_approval without executing it. Both are exposed via REST (OpenAPI 3.0.3), a hosted MCP server and a native A2A agent. The separate, older product Claix Ingest converts PDF, Excel, Word, image and audio documents into schema-validated JSON. Pay-as-you-go in euros, with a BYOK mode.
 
 **Areas:** Document Processing · Data Extraction · Document Intelligence · PDF · Excel · OCR · Structured Data · AI Agents · MCP · A2A · Spain · Company
 
@@ -72,7 +72,7 @@ Claix is a Madrid-based B2B document intelligence API that converts PDFs, Excel/
 
 Everything profiled for Claix is published on APIs.io rather than in this repository. Start at the provider page — **[apis.io/providers/claix-dev/](https://apis.io/providers/claix-dev/)** — or go straight to one of the APIs or properties below.
 
-### APIs (12)
+### APIs (18)
 
 - [Claix MCP Server](https://apis.io/apis/claix-dev/claix-mcp-server/) — Hosted, remote Model Context Protocol server (Streamable HTTP and legacy SSE) exposing the REST contract as dot-named tools - claix.schemas.*,…
 - [Claix A2A Agent](https://apis.io/apis/claix-dev/claix-a2a-agent/) — Native Agent-to-Agent (A2A 0.3) JSON-RPC agent at /a2a with a public agent card at /.well-known/agent-card.json declaring 20 skills, each bound by the…
@@ -86,6 +86,12 @@ Everything profiled for Claix is published on APIs.io rather than in this reposi
 - [Claix Schemas API](https://apis.io/apis/claix-dev/claix-dev-schemas-api/) — Consulta de los schemas creados en la cuenta
 - [Claix Texto a JSON API](https://apis.io/apis/claix-dev/claix-dev-texto-a-json-api/) — Extracción de datos estructurados a partir de texto plano, HTML o XML ya procesado (campo content, sin archivo)
 - [Claix Ventana de Contexto API](https://apis.io/apis/claix-dev/claix-dev-ventana-de-contexto-api/) — Consulta de contenido bruto, preguntas o borrado de un documento persistido (markdown_content) identificado por document_id. URLs públicas: GET…
+- [Claix Audio a JSON API](https://apis.io/apis/claix-dev/claix-dev-audio-a-json-api/) — Extracción de datos estructurados a partir de audio hablado (.mp3, .wav, .m4a, .ogg)
+- [Claix Markdown API](https://apis.io/apis/claix-dev/claix-dev-markdown-api/) — Conversión de archivos a Markdown, sin schema. Mismos formatos que los endpoints de extracción a JSON. space_id es opcional. PDF digital, Excel, documentos…
+- [Claix Agents API](https://apis.io/apis/claix-dev/claix-dev-agents-api/) — Create, edit and pause Retrieve agents (response mode, call limits, scope).
+- [Claix Guards API](https://apis.io/apis/claix-dev/claix-dev-guards-api/) — Check a proposed SQL write before your app runs it. URL: POST /check-sql. Response includes allowed, needs_approval and verdict (allow | deny |…
+- [Claix Retrieve API](https://apis.io/apis/claix-dev/claix-dev-retrieve-api/) — Ask a Claix Retrieve agent. URL: POST /retrieve/{agent_name}.
+- [Claix Routes API](https://apis.io/apis/claix-dev/claix-dev-routes-api/) — CRUD for Retrieve routes (tables/columns + rules, or fixed SELECT).
 
 ### Published properties
 
@@ -103,30 +109,85 @@ Model Context Protocol servers that expose the API to agents.
 
 - [claix](https://apis.io/servers/claix-dev/claix/)
 
+#### Agentic access (1)
+
+Which operations an agent can call, which act, and which need a human in the loop.
+
+- [Claix Agentic Access](https://apis.io/agentic-access/claix-dev/claix-dev-agentic-access/)
+
+#### JSON Schema (41)
+
+The data models the API reads and writes.
+
+- [AddSpaceRequest](https://apis.io/schemas/claix-dev/claix-dev-add-space-request/)
+- [AddSpaceSuccessResponse](https://apis.io/schemas/claix-dev/claix-dev-add-space-success-response/)
+- [AgentRequest](https://apis.io/schemas/claix-dev/claix-dev-agent-request/)
+- [AgentSuccessResponse](https://apis.io/schemas/claix-dev/claix-dev-agent-success-response/)
+- [AudioJsonRequest](https://apis.io/schemas/claix-dev/claix-dev-audio-json-request/)
+- [AudioJsonSuccessResponse](https://apis.io/schemas/claix-dev/claix-dev-audio-json-success-response/)
+- [CheckSqlRequest](https://apis.io/schemas/claix-dev/claix-dev-check-sql-request/)
+- [CheckSqlSuccessResponse](https://apis.io/schemas/claix-dev/claix-dev-check-sql-success-response/)
+- [CreateSchemaRequest](https://apis.io/schemas/claix-dev/claix-dev-create-schema-request/)
+- [CreateSchemaResponse](https://apis.io/schemas/claix-dev/claix-dev-create-schema-response/)
+- [CreateSpaceSuccessResponse](https://apis.io/schemas/claix-dev/claix-dev-create-space-success-response/)
+- [DeleteSchemaRequest](https://apis.io/schemas/claix-dev/claix-dev-delete-schema-request/)
+- [DeleteSchemaResponse](https://apis.io/schemas/claix-dev/claix-dev-delete-schema-response/)
+- [DocJsonRequest](https://apis.io/schemas/claix-dev/claix-dev-doc-json-request/)
+- [DocJsonSuccessResponse](https://apis.io/schemas/claix-dev/claix-dev-doc-json-success-response/)
+- [ExcelJsonRequest](https://apis.io/schemas/claix-dev/claix-dev-excel-json-request/)
+- [ExcelJsonSuccessResponse](https://apis.io/schemas/claix-dev/claix-dev-excel-json-success-response/)
+- [GetDocumentSuccessResponse](https://apis.io/schemas/claix-dev/claix-dev-get-document-success-response/)
+- [ImgJsonRequest](https://apis.io/schemas/claix-dev/claix-dev-img-json-request/)
+- [ImgJsonSuccessResponse](https://apis.io/schemas/claix-dev/claix-dev-img-json-success-response/)
+- [JsonExcelArrayRequest](https://apis.io/schemas/claix-dev/claix-dev-json-excel-array-request/)
+- [JsonExcelEnvelopeRequest](https://apis.io/schemas/claix-dev/claix-dev-json-excel-envelope-request/)
+- [JsonExcelMultipartRequest](https://apis.io/schemas/claix-dev/claix-dev-json-excel-multipart-request/)
+- [JsonExcelSingleObjectRequest](https://apis.io/schemas/claix-dev/claix-dev-json-excel-single-object-request/)
+- [MarkdownContentRequest](https://apis.io/schemas/claix-dev/claix-dev-markdown-content-request/)
+- …and 16 more published on APIs.io
+
+#### JSON-LD (1)
+
+Linked-data contexts for the provider's vocabulary.
+
+- [Claix Dev Context](https://apis.io/jsonld/claix-dev/claix-dev-context/)
+
 #### Overlays (1)
 
 OpenAPI overlays, including conversational phrasing for each operation.
 
-- [Claix Dev Servers Overlay](https://apis.io/overlays/claix-dev/claix-dev-servers-overlay/)
+- [Claix Servers Overlay](https://apis.io/overlays/claix-dev/claix-dev-servers-overlay/)
+
+#### Governance rules (1)
+
+Spectral rulesets for the provider's contracts.
+
+- [Claix API Rules](https://apis.io/rules/claix-dev/claix-dev-rules/)
 
 #### Security (2)
 
 Authentication, trust centre, and vulnerability disclosure.
 
-- [Claix Dev Authentication](https://apis.io/security/claix-dev/claix-dev-authentication/)
-- [Claix Dev Domain Security](https://apis.io/security/claix-dev/claix-dev-domain-security/)
+- [Claix Authentication](https://apis.io/security/claix-dev/claix-dev-authentication/)
+- [Claix Domain Security](https://apis.io/security/claix-dev/claix-dev-domain-security/)
 
 #### Plans and pricing (1)
 
 Published plans, tiers and prices.
 
-- [Claix Dev Plans Pricing](https://apis.io/plans/claix-dev/claix-dev-plans-pricing/)
+- [Claix Plans Pricing](https://apis.io/plans/claix-dev/claix-dev-plans-pricing/)
 
 #### Rate limits (1)
 
 Published request limits.
 
-- [Claix Dev Rate Limits](https://apis.io/rate-limits/claix-dev/claix-dev-rate-limits/)
+- [Claix Rate Limits](https://apis.io/rate-limits/claix-dev/claix-dev-rate-limits/)
+
+#### FinOps (1)
+
+What the API costs to run, by operation.
+
+- [Claix Finops](https://apis.io/finops/claix-dev/claix-dev-finops/)
 
 ## Where to find this API
 
